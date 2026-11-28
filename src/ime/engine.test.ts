@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { associations, buildDict, loadAssoc, search, type DictTexts } from "./engine.ts";
 
@@ -50,6 +51,41 @@ test("去除罕用字 hides unlisted characters unless 粵語優先", () => {
   assert.deepEqual(yue.filter((ch) => ch === "係" || ch === "瞓").sort(), ["係", "瞓"]);
   assert.deepEqual(associations(dict, "十", "trad", true), ["一"]);
   assert.deepEqual(associations(dict, "十", "trad", false), ["一", "丮"]);
+});
+
+test("字頻表漏收的常用字仍可打，沒有現代詞彙的字仍隱藏", () => {
+  const dict = buildDict({
+    strokes: "341121\t全\n4\t丮\n",
+    phrasesT: "",
+    phrasesS: "",
+    rankT: "",
+    rankS: "",
+    onlyT: "",
+    onlyS: "",
+    common: "全",
+  });
+  assert.deepEqual(search(dict, "341121", "trad", "stroke", true).map((c) => c.text), ["全"]);
+  assert.deepEqual(search(dict, "4", "all", "stroke", true).map((c) => c.text), []);
+});
+
+test("字庫裡的全、萌、癖可打，丮仍屬罕用", () => {
+  const dir = new URL("../../public/dict/", import.meta.url);
+  const read = (name: string) => readFileSync(new URL(name, dir), "utf8");
+  const dict = buildDict({
+    strokes: read("strokes.txt"),
+    phrasesT: "",
+    phrasesS: "",
+    rankT: read("rank-t.txt"),
+    rankS: read("rank-s.txt"),
+    onlyT: read("only-t.txt"),
+    onlyS: read("only-s.txt"),
+    common: read("common.txt"),
+  });
+  const text = (code: string) => search(dict, code, "trad", "stroke", true).map((c) => c.text);
+  assert.ok(text("341121").includes("全"));
+  assert.ok(text("12225113511").includes("萌"));
+  assert.ok(text("413415132514143112").includes("癖"));
+  assert.equal(text("2511").includes("丮"), false);
 });
 
 test("預先算好的聯想表蓋過詞條計數，空表則沿用原算法", () => {

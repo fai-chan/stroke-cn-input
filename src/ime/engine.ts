@@ -45,6 +45,8 @@ export type DictTexts = {
   onlyS: string;
   assocT?: string | null;
   assocS?: string | null;
+  /** Characters in modern vocabulary that the frequency lists omit. */
+  common?: string | null;
 };
 
 function rankMap(text: string): Map<string, number> {
@@ -56,11 +58,13 @@ function rankMap(text: string): Map<string, number> {
   return map;
 }
 
-function onlySet(text: string): Set<string> {
+function listedChars(text: string | null | undefined): Set<string> {
   const set = new Set<string>();
+  if (!text) return set;
   for (const line of text.split("\n")) {
     const t = line.trim();
-    if (t) set.add(t);
+    if (!t || t.startsWith("#")) continue;
+    for (const ch of t) set.add(ch);
   }
   return set;
 }
@@ -77,8 +81,9 @@ function matchPrefix(code: string, input: string): boolean {
 export function buildDict(texts: DictTexts): Dict {
   const rankT = rankMap(texts.rankT);
   const rankS = rankMap(texts.rankS);
-  const onlyT = onlySet(texts.onlyT);
-  const onlyS = onlySet(texts.onlyS);
+  const onlyT = listedChars(texts.onlyT);
+  const onlyS = listedChars(texts.onlyS);
+  const common = listedChars(texts.common);
   const buckets: SeqEntry[][] = [[], [], [], [], []];
   const primary = new Map<string, string>();
   const allChars = new Set<string>();
@@ -112,7 +117,7 @@ export function buildDict(texts: DictTexts): Dict {
 
   const rare = new Set<string>();
   for (const ch of allChars) {
-    if (rankT.has(ch) || rankS.has(ch)) continue;
+    if (rankT.has(ch) || rankS.has(ch) || common.has(ch)) continue;
     rare.add(ch);
   }
 

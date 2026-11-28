@@ -26,3 +26,10 @@ are not included.
 When both sources list a word, the higher count is kept. A word that is in
 the phrase list but in neither frequency list is kept and ranked after words
 that have a count. Each following character keeps only its strongest word.
+
+common.txt:
+Derived from the same 萬象基礎詞庫. Characters only, not the word entries.
+A character already on the frequency lists is not repeated. A character
+absent from those lists is included when its strongest word has weight
+at least 200. "Hide rare characters" keeps characters on the frequency
+lists or on this list.

@@ -28,7 +28,7 @@ async function fetchOptional(name: string): Promise<string | null> {
 export function loadDict(): Promise<Dict> {
   if (!pending) {
     pending = (async () => {
-      const [strokes, phrasesT, phrasesS, rankT, rankS, onlyT, onlyS, assocT, assocS] = await Promise.all([
+      const [strokes, phrasesT, phrasesS, rankT, rankS, onlyT, onlyS, assocT, assocS, common] = await Promise.all([
         fetchText("strokes.txt"),
         fetchText("phrases-t.txt"),
         fetchText("phrases-s.txt"),
@@ -38,8 +38,9 @@ export function loadDict(): Promise<Dict> {
         fetchText("only-s.txt"),
         fetchOptional("assoc-t.txt"),
         fetchOptional("assoc-s.txt"),
+        fetchText("common.txt"),
       ]);
-      return buildDict({ strokes, phrasesT, phrasesS, rankT, rankS, onlyT, onlyS, assocT, assocS });
+      return buildDict({ strokes, phrasesT, phrasesS, rankT, rankS, onlyT, onlyS, assocT, assocS, common });
     })().catch((err: unknown) => {
       pending = null;
       throw err;

@@ -38,7 +38,7 @@ Stroke order comes from [Conway Stroke Data](https://github.com/stroke-input/str
 - **Picks start at `9`.** The first candidate is `9`, then `8` down to `1`. `9` sits next to the stroke keys, so the usual choice stays under your hand. Punctuation and the next-character row use the same order.
 - **One hand can do the typing.** The stroke keys and `9` are on the right hand. Button mode can be used with one hand as well.
 - **The script can change.** Traditional, simplified, or both. Characters already in the draft stay as typed.
-- **Preference can change.** A set of colloquial Cantonese characters can move forward or back. Characters outside the frequency lists can be hidden.
+- **Preference can change.** A set of colloquial Cantonese characters can move forward or back. Characters absent from both the frequency lists and modern vocabulary can be hidden.
 - **Next character.** After a choice, the page lists a following character. The list closes when the next stroke starts, or when punctuation is chosen.
 - **The layout follows the typing.** Candidates sit above the draft, and the strokes sit with the input.
 
@@ -84,7 +84,7 @@ Button mode taps the strokes and changes page with a sideways swipe. On a touch 
 ## Settings
 
 - **Script:** traditional, simplified, or both.
-- **Hide rare characters:** hides characters outside the frequency lists. With Cantonese preference, that colloquial set still appears.
+- **Hide rare characters:** hides characters that are on neither the frequency lists nor in modern vocabulary. A common character missing from the frequency lists still appears. With Cantonese preference, that colloquial set still appears.
 - **Preference:** Default ranks candidates by Conway's character frequency. Next-character suggestions use a frequency table prepared ahead of time. Cantonese moves the colloquial set forward. Mandarin moves it back.
 - **Input:** keyboard or buttons. Key order `UIOJKL` or `JKLUIO`.
 
